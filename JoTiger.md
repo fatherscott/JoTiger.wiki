@@ -37,6 +37,6 @@
 순서 (Sequence)
 -------------
 
-* [대기열 서버 (Queue server)](https://github.com/fatherscott/JoTiger/blob/main/QueueServer/QueueServer.md, "Queue server")
+* [대기열 서버 (Queue server)](https://github.com/fatherscott/JoTiger/blob/main/QueueServer/QueueServer.md)
   * 웹 서버
 2. 
