@@ -53,3 +53,21 @@
 
 NetCore 서버
 =============
+* 기본적으로 미들웨어를 통해서 패킷을 처리하는 것이 좋다
+  * [Write custom ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/write?view=aspnetcore-8.0)
+* 미들웨어로 기본 파싱 로직 작성이 완료 되었다면 상태 체크 로직을 우선 만든다.
+  ```cs
+  [HttpGet("Ping")]
+  public IActionResult Ping()
+  {
+      try
+      {
+          //Redis Check 로직
+      }
+      catch (Exception)
+      {
+          return NotFound();
+      }
+      return Ok("Pong");
+  }
+  ```
