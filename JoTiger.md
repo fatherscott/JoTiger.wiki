@@ -33,3 +33,10 @@
 ### 이 프로젝트에서는 대기열 서버로 막는 방법을 기술 한다.
 #### This project describes how to stop it with a queue server.
 <br/>
+
+순서 (Sequence)
+-------------
+
+* [대기열 서버 (Queue server)](https://google.com, "google link")
+  * 웹 서버
+2. 
