@@ -71,3 +71,43 @@ NetCore 서버
       return Ok("Pong");
   }
   ```
+* 위 작성한 api를 alb등에 연결 시켜주고 문제 있을 때 마다 호출해서 확인한다.
+* 실제 로직을 작성한다.
+* 처음은 Pool 서비스를 작성하는 것이 좋다.
+  * 나중에 넣으려면 못 넣는다.
+ ```cs
+  public class MemoryPoolService
+  {
+      public ObjectPool<Response> ResponsePool;
+      public ObjectPool<Log> LogPool;
+      
+      public MemoryPoolService()
+      {
+          ResponsePool = ObjectPool.Create<Response>();
+          LogPool = ObjectPool.Create<Log>();
+      }
+  }
+ ```
+* 다음 아래와 같은 함수가 나올 듯 싶다
+ ```cs
+[HttpPost("Go")]
+public async Task<IActionResult> GoPost()
+{
+	response = _memoryPool.ResponsePool.Get();
+	response.DefaultSettings();
+
+	return await GoGameServer(_memoryPool, request, response);
+}
+    
+private async Task<IActionResult> GoGameServer(_memoryPool, request, response) 
+{
+}
+ ```
+
+* 함수 내부는 아래와 같은 기능이 들어 가야 한다.
+  * 클라이언트 버전 체크
+  * 전에 왔던 방문자가 들어 갈 수 있는지 묻는 처리
+  * 퍼블리셔 인증 체크
+  * 강제 종료되어 전에 대기를 한 유무 체크
+  * Admin 유/무 
+  * 완료 유무
