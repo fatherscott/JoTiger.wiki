@@ -9,8 +9,8 @@ foreach (var it in info)
 {
   var data = (string)it.Value; 
   var rows = data.Split("|");
-  var time = DateTime.Parse(rows[1]);
-  var avg = long.Parse(rows[0]);
+  var time = DateTime.Parse(rows[0]);
+  var avg = long.Parse(rows[1]);
 
   //60초 이내의 수신 값
   if (DateTime.Now - time < TimeSpan.FromSeconds(60))
