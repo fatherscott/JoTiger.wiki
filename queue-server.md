@@ -21,7 +21,8 @@ Queue 서버
 =============
 * 기본적으로 미들웨어를 통해서 패킷을 처리하는 것이 좋다
   * [Write custom ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/write?view=aspnetcore-8.0)
-* 미들웨어로 기본 파싱 로직 작성이 완료 되었다면 상태 체크 로직을 우선 만든다.
+서버 자체 상태 체크 로직을 작성한다
+-------------
   ```cs
   [HttpGet("Ping")]
   public IActionResult Ping()
@@ -37,7 +38,7 @@ Queue 서버
       return Ok("Pong");
   }
   ```
-* 위 작성한 api를 alb등에 연결 시켜주고 문제 있을 때 마다 호출해서 확인한다.
+  * 위 작성한 api를 alb등에 연결 시켜주고 문제 있을 때 마다 호출해서 확인한다.
 * 실제 로직을 작성한다.
 * 처음은 Pool 서비스를 작성하는 것이 좋다.
   * 나중에 넣으려면 못 넣는다.
