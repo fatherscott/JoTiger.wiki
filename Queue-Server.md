@@ -7,15 +7,6 @@
 * 다음은 언어의 선택이다
   * 2024년 가장 핫한 서버 언어는 c#(net core)일 거 같다.
   * Unity 덕분으로 C#이 많이 대중화 된 거 같다
-* 다음은 기능으로 대기 서버는 아래 기능이 가능해야 한다
-  *  서버 자체 상태 체크
-  *  클라이언트 버전 체크
-  *  퍼블리셔 로그인
-  *  대기 번호 발급
-  *  대기 완료 체크
-  *  게임 서버 연계
-  *  게임 서버 상태 체크
-  *  운영툴을 통한 대기열 컨트롤
 
 Queue 서버의 프레임
 =============
@@ -94,12 +85,20 @@ channel.OnMessage(async message =>
 
 퍼블리셔 인증 체크
 =============
+* 아마도 httpClient를 이용한 인증일 듯 하고
+* 컨트롤러 생성자에서 매번 생성해서 썼는데 문제 없었음
+```cs
+  HttpClient = new HttpClient();
+  HttpClient.Timeout = TimeSpan.FromSeconds(5);
+  HttpClient.DefaultRequestHeaders.Add("User-Agent", "QueueServer");
+  HttpClient.DefaultRequestHeaders.Add("Accept-Charset", "UTF-8");
+```
 
 강제 종료되어 전에 대기를 한 유무 체크
 =============
+* 서버가 일정 시간 퍼블리셔 Uid로 캐시를 잡는다
+* 이렇게 되면 클라가 완전 강제 종료 된 경우라도 서버 캐시를 이용해서 입장권을 복구 시켜줄 수 있다
 
 Admin 유/무 
 =============
-
-완료 유무
-=============
+* 입장 하시죠!!
