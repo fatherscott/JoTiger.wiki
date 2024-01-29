@@ -2,6 +2,7 @@ Http Base 서버인데 동시 접속자는 어떻게 구하나?
 -------------
 * 개인적인 경험상 안 구하는 게 좋다
 * aws를 쓴다면 걍 RPM을 이용하는 게 좋다
+![](https://github.com/fatherscott/JoTiger/blob/main/image/CW_request.JPG)
 
 목표 RPM
 -------------
