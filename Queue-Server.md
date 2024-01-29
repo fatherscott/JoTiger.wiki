@@ -72,7 +72,7 @@ private async Task<IActionResult> GoGameServer(_memoryPool, request, response)
  ```
 클라이언트 버전 체크
 =============
-* 버전은 s3 같이 여러 클라가 접근하기 좋은 곳에 두는게 좋으며
+* 버전은 s3 같이 여러 클라가 접근하기 좋은 곳에 두는 게 좋으며
 * 아래 처럼 redis를 이용해서 reload이 용의하게 구성하면 좋다
 ```cs
 _subscriber = Redis.Subscriber;
