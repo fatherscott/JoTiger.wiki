@@ -12,7 +12,7 @@ Queue 서버의 프레임
 =============
 * 기본적으로 미들웨어를 통해서 패킷을 처리하는 것이 좋다
   * [Write custom ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/write?view=aspnetcore-8.0)
-* 서버 자체 상태 체크 로직을 작성한다
+서버 자체 상태 체크 로직을 작성한다
 -------------
   ```cs
   [HttpGet("Ping")]
