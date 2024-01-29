@@ -62,9 +62,7 @@ Queue 서버의 프레임
 [HttpPost("Go")]
 public async Task<IActionResult> GoPost()
 {
-	response = _memoryPool.ResponsePool.Get();
-	response.DefaultSettings();
-
+	response = _memoryPool.ResponsePool.Get().DefaultSettings();
 	return await GoGameServer(_memoryPool, request, response);
 }
     
