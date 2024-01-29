@@ -72,14 +72,6 @@ private async Task<IActionResult> GoGameServer(_memoryPool, request, response)
 {
 }
  ```
-* 함수 내부는 아래와 같은 기능이 들어 가야 한다.
-  * 클라이언트 버전 체크
-  * 전에 왔던 방문자가 들어 갈 수 있는지 묻는 처리
-  * 퍼블리셔 인증 체크
-  * 강제 종료되어 전에 대기를 한 유무 체크
-  * Admin 유/무 
-  * 완료 유무
-
 클라이언트 버전 체크
 =============
 
