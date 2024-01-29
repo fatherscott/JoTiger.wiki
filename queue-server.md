@@ -17,7 +17,7 @@
   *  게임 서버 상태 체크
   *  운영툴을 통한 대기열 컨트롤
 
-NetCore 서버
+Queue 서버
 =============
 * 기본적으로 미들웨어를 통해서 패킷을 처리하는 것이 좋다
   * [Write custom ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/write?view=aspnetcore-8.0)
