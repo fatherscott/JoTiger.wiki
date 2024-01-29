@@ -9,7 +9,7 @@ C#을 쓴다면 Blazor
 * https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor
 
 
-Blazor라면 이 Components가 으뜸일 거 같다
+Radzen Blazor Components
 -------------
-* Radzen Blazor Components
+* Blazor라면 이 Components가 으뜸일 거 같다
 * https://blazor.radzen.com/
