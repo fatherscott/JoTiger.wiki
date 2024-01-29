@@ -22,11 +22,12 @@
    
      //대충 평균을 구하는 로직
 	 var avg = count;
+	 
      try
      {
          var now = DateTime.Now.ToString("s");
          var data = $"{{now}|{avg}";
-         _database?.HashSet(_updateKeyName, new[] { new HashEntry(_serverName, data), });
+         _database?.HashSet(key, new[] { new HashEntry(_serverName, data), });
      }
      catch (Exception) { }
  }
