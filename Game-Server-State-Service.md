@@ -6,6 +6,7 @@
 미들웨어를 제작한다
 -------------
 * 패킷 들어오는 양을 확인한다.
+  *  [Write custom ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/write?view=aspnetcore-8.0)
 
 스레드를 하나 패킷의 양을 기록한다.
 -------------
