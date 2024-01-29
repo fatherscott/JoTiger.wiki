@@ -16,20 +16,19 @@
 * Redis HashSet에 남겨서 조사를 쉽게 한다.
 
 ```cs
-foreach (var it in info)
-{
-  var data = (string)it.Value; 
-  var rows = data.Split("|");
-  var time = DateTime.Parse(rows[1]);
-  var avg = long.Parse(rows[0]);
-
-  //60초 이내의 수신 값
-  if (DateTime.Now - time < TimeSpan.FromSeconds(60))
-  {
-	//서버 별로 추가 가능한 양
-	//음수의 경우 무시 하거나 다른 처리가 필요
-	double append = (rpm/60/serverCount) - avg;
-  } 
-}
+ void UpdateState()
+ {
+     var count = Interlocked.Read(ref _count);
+   
+     //대충 평균을 구하는 로직
+	 var avg = count;
+     try
+     {
+         var now = DateTime.Now.ToString("s");
+         var data = $"{{now}|{avg}";
+         _database?.HashSet(_updateKeyName, new[] { new HashEntry(_serverName, data), });
+     }
+     catch (Exception) { }
+ }
 ```
 
