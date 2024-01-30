@@ -13,3 +13,38 @@ Radzen Blazor Components
 -------------
 * Blazor라면 이 Components가 으뜸일 거 같다
 * https://blazor.radzen.com/
+
+```html
+<tbody>
+	<tr>
+		<td>
+			<input type="text" class="form-control" @bind="Ticket" readonly />
+		</td>
+		<td>
+			<input type="text" class="form-control" @bind="Pos" readonly />
+		</td>
+		<td>
+			<input type="text" class="form-control" @bind="Limit" readonly />
+		</td>
+		<td>
+			<input type="text" class="form-control" @bind="Waiting" readonly />
+		</td>
+		<td>
+			<input type="text" class="form-control" @bind="RPM" readonly />
+		</td>
+	</tr>
+	<tr>
+		<td colspan="5" align="right">
+			<LoadingButton class="btn btn-danger float-right mr-1" Type="ButtonTypes.Submit" OnClicked="@(e=>Reset())">
+				<Content>
+					<i class="fa fa-exclamation mr-1"></i>Reset
+				</Content>
+				<LoadingContent>
+					<i class="fa fa-spinner fa-spin"></i> Processing...
+				</LoadingContent>
+			</LoadingButton>
+		</td>
+	</tr>
+</tbody>
+</table>
+```
